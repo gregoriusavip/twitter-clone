@@ -8,6 +8,21 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# Create users
 User.create(email: "example@gmail.com", password: "12345678", name: "example")
 User.create(email: "foo@gmail.com", password: "87654321", name: "foo")
 User.create(email: "dontuserealemail@gmail.com", password: "asdfghjkl", name: "notreal")
+
+# Following other users
+User.first.followers << User.second
+User.third.followers << User.first
+
+# Create posts
+User.first.posts.create(body: "foobar")
+User.second.posts.create(body: "helloworld")
+
+# Create subposts
+p1 = Post.first
+sub_p1 = p1.subposts.build(body: "barfoo")
+sub_p1.user = User.first
+sub_p1.save
