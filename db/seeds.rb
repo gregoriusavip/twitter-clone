@@ -7,3 +7,7 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+User.create(email: "example@gmail.com", password: "12345678", name: "example")
+User.create(email: "foo@gmail.com", password: "87654321", name: "foo")
+User.create(email: "dontuserealemail@gmail.com", password: "asdfghjkl", name: "notreal")
