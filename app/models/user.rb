@@ -8,4 +8,6 @@ class User < ApplicationRecord
   has_many :followed, through: :followers
   has_many :followed, foreign_key: :followed_id, class_name: "Follow"
   has_many :followers, through: :followed
+
+  has_many :posts
 end

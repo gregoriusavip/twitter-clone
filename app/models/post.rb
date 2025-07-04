@@ -1,0 +1,12 @@
+class Post < ApplicationRecord
+  belongs_to :user
+
+  # A post can have many sub posts
+  has_many :subposts, class_name: "Post", foreign_key: "original_post_id"
+
+  # A sub post belongs to a post
+  belongs_to :original_post, class_name: "Post", optional: true
+
+  # validations
+  validates :body, presence: true
+end
