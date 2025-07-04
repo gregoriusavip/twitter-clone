@@ -1,5 +1,5 @@
 class Post < ApplicationRecord
-  belongs_to :user
+  belongs_to :author, class_name: "User"
 
   # A post can have many sub posts
   has_many :subposts, class_name: "Post", foreign_key: "original_post_id"

@@ -9,5 +9,5 @@ class User < ApplicationRecord
   has_many :followed, foreign_key: :followed_id, class_name: "Follow"
   has_many :followers, through: :followed
 
-  has_many :posts
+  has_many :posts, foreign_key: "author_id"
 end

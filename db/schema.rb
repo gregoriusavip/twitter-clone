@@ -26,12 +26,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_04_030613) do
   create_table "posts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id"
+    t.bigint "author_id"
     t.string "body", limit: 512
     t.integer "like"
     t.bigint "original_post_id"
+    t.index ["author_id"], name: "index_posts_on_author_id"
     t.index ["original_post_id"], name: "index_posts_on_original_post_id"
-    t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|

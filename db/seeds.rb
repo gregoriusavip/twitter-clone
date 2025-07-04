@@ -24,5 +24,5 @@ User.second.posts.create(body: "helloworld")
 # Create subposts
 p1 = Post.first
 sub_p1 = p1.subposts.build(body: "barfoo")
-sub_p1.user = User.first
+sub_p1.author = User.first
 sub_p1.save
