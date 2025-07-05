@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_04_030613) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_05_004424) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -28,7 +28,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_04_030613) do
     t.datetime "updated_at", null: false
     t.bigint "author_id"
     t.string "body", limit: 512
-    t.integer "like"
+    t.integer "like", default: 0
     t.bigint "original_post_id"
     t.index ["author_id"], name: "index_posts_on_author_id"
     t.index ["original_post_id"], name: "index_posts_on_original_post_id"
