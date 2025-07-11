@@ -2,7 +2,7 @@ class Post < ApplicationRecord
   belongs_to :author, class_name: "User"
 
   # A post can have many sub posts
-  has_many :subposts, class_name: "Post", foreign_key: "original_post_id"
+  has_many :comments, class_name: "Post", foreign_key: "original_post_id"
 
   # A sub post belongs to a post
   belongs_to :original_post, class_name: "Post", optional: true

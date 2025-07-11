@@ -21,8 +21,8 @@ User.third.followers << User.first
 User.first.posts.create(body: "foobar")
 User.second.posts.create(body: "helloworld")
 
-# Create subposts
+# Create comments
 p1 = Post.first
-sub_p1 = p1.subposts.build(body: "barfoo")
+sub_p1 = p1.comments.build(body: "barfoo")
 sub_p1.author = User.first
 sub_p1.save
