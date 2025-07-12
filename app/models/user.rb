@@ -10,4 +10,5 @@ class User < ApplicationRecord
   has_many :followers, through: :followed
 
   has_many :posts, foreign_key: "author_id"
+  has_many :likes
 end
