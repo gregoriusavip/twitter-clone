@@ -16,6 +16,7 @@ User.create(email: "dontuserealemail@gmail.com", password: "asdfghjkl", name: "n
 # Following other users
 User.first.followers << User.second
 User.third.followers << User.first
+User.second.followers << User.first
 
 # Create posts
 User.first.posts.create(body: "foobar")
@@ -23,6 +24,11 @@ User.second.posts.create(body: "helloworld")
 
 # Create comments
 p1 = Post.first
+sub_p1 = p1.comments.build(body: "barfoo")
+sub_p1.author = User.first
+sub_p1.save
+
+p1 = Post.second
 sub_p1 = p1.comments.build(body: "barfoo")
 sub_p1.author = User.first
 sub_p1.save

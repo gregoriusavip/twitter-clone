@@ -9,4 +9,6 @@ class Post < ApplicationRecord
 
   # validations
   validates :body, presence: true
+
+  scope :followers_posts, ->(user) { where(author_id: Follow.followed_list(user), original_post_id: nil) }
 end
