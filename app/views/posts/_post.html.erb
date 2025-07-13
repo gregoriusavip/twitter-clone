@@ -4,3 +4,13 @@
 <br>
 <%= "Likes: #{post.likes_count}" %>
 <br>
+<%= button_to "Like", @like, 
+    { 
+        action: "create", 
+        params: 
+            { 
+                "like[user_id]" => current_user.id, 
+                "like[post_id]" => post.id 
+            }
+    } 
+%>
