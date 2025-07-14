@@ -1,4 +1,5 @@
 class LikesController < ApplicationController
+  before_action :set_like, only: %i[ destroy ]
   def create
     @new_like = Like.new(like_params)
     if @new_like.save
@@ -8,7 +9,16 @@ class LikesController < ApplicationController
     end
   end
 
+  def destroy
+    @like.destroy
+    redirect_to :root
+  end
+
   private
+
+  def set_like
+    @like = Like.find(params[:id])
+  end
 
   def like_params
     params.expect(like: [ :post_id, :user_id ])

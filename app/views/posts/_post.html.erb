@@ -4,7 +4,9 @@
 <br>
 <%= "Likes: #{post.likes_count}" %>
 <br>
-<%= button_to "Like", @like, 
+<% users_like = @users_likes.find_by(post_id: post, user_id: current_user) %>
+<% if users_like.nil? %>
+  <%= button_to "Like", @like, 
     { 
         action: "create", 
         params: 
@@ -13,4 +15,16 @@
                 "like[post_id]" => post.id 
             }
     } 
-%>
+    %>
+<% else %>
+  <%= button_to "Unlike", users_like, 
+    { 
+        method: "delete", 
+        params: 
+            { 
+                "like[user_id]" => current_user.id, 
+                "like[post_id]" => post.id 
+            }
+    } 
+    %>
+<% end %>
