@@ -19,6 +19,14 @@ class PostsController < ApplicationController
     end
   end
 
+  def index
+    @new_post = Post.new
+    @posts = Post.includes(:author).followers_posts(current_user)
+    @users_likes = {}
+    yield_post_id(Like.liked_by_user(current_user, @posts)) { |post_id, like| @users_likes[post_id] = like }
+    @like = Like.new
+  end
+
   def show
   end
 
@@ -30,5 +38,11 @@ class PostsController < ApplicationController
 
   def post_params
     params.expect(post: [ :body, :original_post_id ])
+  end
+
+  def yield_post_id(likes)
+    likes.each do |like|
+      yield like.post_id, like
+    end
   end
 end
