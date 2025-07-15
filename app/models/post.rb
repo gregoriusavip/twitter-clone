@@ -10,5 +10,5 @@ class Post < ApplicationRecord
   # validations
   validates :body, presence: true
 
-  scope :followers_posts, ->(user) { where(author_id: Follow.followed_list(user), original_post_id: nil) }
+  scope :followers_posts, ->(user) { where(author_id: User.joins(:followers).where("follows.follower_id = ?", user)).or(self.where(author_id: user)).where(original_post_id: nil) }
 end
