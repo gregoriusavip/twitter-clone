@@ -24,11 +24,17 @@ User.second.posts.create(body: "helloworld")
 
 # Create comments
 p1 = Post.first
-sub_p1 = p1.comments.build(body: "barfoo")
+sub_p1 = p1.children.build(body: "barfoo")
 sub_p1.author = User.first
 sub_p1.save
 
-p1 = Post.second
-sub_p1 = p1.comments.build(body: "barfoo")
-sub_p1.author = User.first
-sub_p1.save
+p2 = Post.second
+sub_p2 = p2.children.build(body: "asdfgh")
+sub_p2.author = User.first
+sub_p2.save
+
+# Create a comment and supply parent id to build the hierarchy
+p3 = Post.new(body: "real words has never been said before")
+p3.parent = p1.children.first
+p3.author = User.second
+p3.save

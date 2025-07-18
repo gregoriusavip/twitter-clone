@@ -65,3 +65,5 @@ end
 gem "devise", "~> 4.9"
 
 gem "bullet", group: "development"
+
+gem "closure_tree"

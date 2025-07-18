@@ -37,7 +37,7 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.expect(post: [ :body, :original_post_id ])
+    params.expect(post: [ :body, :parent_id ])
   end
 
   def yield_post_id(likes)
