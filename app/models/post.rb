@@ -9,6 +9,6 @@ class Post < ApplicationRecord
   validates :body, presence: true
 
   scope :followers_posts, ->(user) {
-    where(author_id: User.joins(:followers).where("follows.follower_id = ?", user)).or(self.where(author_id: user)).where(parent_id: nil)
+    where(author_id: User.fetch_following(user)).or(self.where(author_id: user)).where(parent_id: nil)
   }
 end
