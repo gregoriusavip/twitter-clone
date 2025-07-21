@@ -28,9 +28,12 @@ class PostsController < ApplicationController
   end
 
   def show
-    @posts = @post.self_and_ancestors.reverse_order.includes(:author)
+    @post_chains = @post.self_and_ancestors.reverse_order.includes(:author)
+    @comments = @post.children.includes(:author) # Get all comments
+
     @users_likes = {}
-    yield_post_id(Like.liked_by_user(current_user, @posts)) { |post_id, like| @users_likes[post_id] = like }
+    yield_post_id(Like.liked_by_user(current_user, @post_chains)) { |post_id, like| @users_likes[post_id] = like }
+    yield_post_id(Like.liked_by_user(current_user, @comments)) { |post_id, like| @users_likes[post_id] = like }
     @like = Like.new
   end
 
