@@ -1,0 +1,10 @@
+<%= form_with model: @new_post do |f| %>
+  <div>
+    <%= f.label :body %>
+    <%= f.text_area :body %>
+  </div>
+  <div>
+    <%= f.hidden_field :parent_id, value: @post.nil? ? nil : @post.id %>
+  </div>
+  <%= f.submit %>
+<% end %>

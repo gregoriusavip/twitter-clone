@@ -1,8 +1,2 @@
-<%= form_with model: @new_post do |f| %>
-  <div>
-    <%= f.label :body %>
-    <%= f.text_area :body %>
-  </div>
-  <%= f.submit %>
-<% end %>
+<%= render "form" %>
 <%= render @posts %>

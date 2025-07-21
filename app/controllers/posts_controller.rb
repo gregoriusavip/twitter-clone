@@ -1,11 +1,11 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ show update ]
+  before_action :set_form, only: %i[ show index  ]
 
   def create
-    @post = Post.new(post_params)
-    @post.author = current_user
+    @post = current_user.posts.build(post_params)
     if @post.save
-      redirect_to :root
+      redirect_back(fallback_location: root_path)
     else
       render :new, status: :unprocessable_entity  # new has no render yet
     end
@@ -20,21 +20,15 @@ class PostsController < ApplicationController
   end
 
   def index
-    @new_post = Post.new
     @posts = Post.includes(:author).followers_posts(current_user)
-    @users_likes = {}
     yield_post_id(Like.liked_by_user(current_user, @posts)) { |post_id, like| @users_likes[post_id] = like }
-    @like = Like.new
   end
 
   def show
     @post_chains = @post.self_and_ancestors.reverse_order.includes(:author)
     @comments = @post.children.includes(:author) # Get all comments
-
-    @users_likes = {}
     yield_post_id(Like.liked_by_user(current_user, @post_chains)) { |post_id, like| @users_likes[post_id] = like }
     yield_post_id(Like.liked_by_user(current_user, @comments)) { |post_id, like| @users_likes[post_id] = like }
-    @like = Like.new
   end
 
   private
@@ -43,10 +37,17 @@ class PostsController < ApplicationController
     @post = Post.find(params[:id])
   end
 
+  def set_form
+    @new_post = Post.new
+    @users_likes = {}
+    @like = Like.new
+  end
+
   def post_params
     params.expect(post: [ :body, :parent_id ])
   end
 
+  # Load likes to memory
   def yield_post_id(likes)
     likes.each do |like|
       yield like.post_id, like
