@@ -3,7 +3,7 @@ class LikesController < ApplicationController
   def create
     @new_like = Like.new(like_params)
     if @new_like.save
-      redirect_to :root
+      redirect_back(fallback_location: root_path)
     else
       render :new, status: :unprocessable_entity  # new has no render, works as a debugger
     end
@@ -11,7 +11,7 @@ class LikesController < ApplicationController
 
   def destroy
     @like.destroy
-    redirect_to :root
+    redirect_back(fallback_location: root_path)
   end
 
   private

@@ -28,6 +28,10 @@ class PostsController < ApplicationController
   end
 
   def show
+    @posts = @post.self_and_ancestors.reverse_order.includes(:author)
+    @users_likes = {}
+    yield_post_id(Like.liked_by_user(current_user, @posts)) { |post_id, like| @users_likes[post_id] = like }
+    @like = Like.new
   end
 
   private
