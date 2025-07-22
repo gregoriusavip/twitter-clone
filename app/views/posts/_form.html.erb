@@ -1,6 +1,7 @@
 <%= form_with model: @new_post do |f| %>
   <div>
-    <%= f.label :body %>
+    <%= f.label "What are your thoughts?" %>
+    <br>
     <%= f.text_area :body %>
   </div>
   <div>
@@ -8,3 +9,4 @@
   </div>
   <%= f.submit %>
 <% end %>
+<br>
