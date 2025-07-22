@@ -20,7 +20,7 @@ class PostsController < ApplicationController
   end
 
   def index
-    @posts = Post.includes(:author).followers_posts(current_user)
+    @posts = Post.includes(:author).followers_posts(current_user).order(created_at: :desc)
     yield_post_id(Like.liked_by_user(current_user, @posts)) { |post_id, like| @users_likes[post_id] = like }
   end
 
