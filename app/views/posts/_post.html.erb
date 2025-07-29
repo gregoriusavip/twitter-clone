@@ -4,8 +4,8 @@
 <br>
 <%= "Likes: #{post.likes_count}" %>
 <br>
-<% if @users_likes.include?(post.id) %>
-  <%= button_to "Unlike", @users_likes[post.id], 
+<% if liked_posts.include?(post.id) %>
+  <%= button_to "Unlike", liked_posts[post.id], 
     { 
         method: "delete", 
         params: 
@@ -16,7 +16,7 @@
     } 
     %>
 <% else %>
-  <%= button_to "Like", @like, 
+  <%= button_to "Like", new_like, 
     { 
         action: "create", 
         params: 
