@@ -1,2 +1,2 @@
-<%= render "form" %>
+<%= render partial: "form", locals: { new_post: @new_post, parent_post: @post } %>
 <%= render @posts %>

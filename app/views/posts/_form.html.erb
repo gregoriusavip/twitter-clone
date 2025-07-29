@@ -1,11 +1,11 @@
-<%= form_with model: @new_post do |f| %>
+<%= form_with model: new_post do |f| %>
   <div>
     <%= f.label "What are your thoughts?" %>
     <br>
     <%= f.text_area :body %>
   </div>
   <div>
-    <%= f.hidden_field :parent_id, value: @post.nil? ? nil : @post.id %>
+    <%= f.hidden_field :parent_id, value: parent_post.nil? ? nil : parent_post.id %>
   </div>
   <%= f.submit %>
 <% end %>
