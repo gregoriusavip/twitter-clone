@@ -9,6 +9,11 @@ class User < ApplicationRecord
   has_many :followed, foreign_key: :followed_id, class_name: "Follow"
   has_many :followers, through: :followed
 
+  has_many :requester, foreign_key: :requester_id, class_name: "FollowRequest"
+  has_many :requestee, through: :requester
+  has_many :requestee, foreign_key: :requestee_id, class_name: "FollowRequest"
+  has_many :requester, through: :requestee
+
   has_many :posts, foreign_key: "author_id"
   has_many :likes
 

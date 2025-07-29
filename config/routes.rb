@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   root to: "posts#index"
   resources :posts, only: [ :create, :update, :show, :index ]
   resources :likes, only: [ :create, :destroy ]
+  resources :users, only: [ :show, :index ]
+  resources :follow_requests, only: [ :create, :destroy ]
+  resources :follows, only: [ :create, :destroy ]
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

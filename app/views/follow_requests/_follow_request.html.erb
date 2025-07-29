@@ -1,0 +1,11 @@
+<br>
+<br>
+<div style="display: flex; column-gap: 2rem;">
+  <%= link_to "@#{follow_request.requester.name}", follow_request.requester %>
+  <%= button_to "Accept Request", Follow.new,
+    params:
+    {
+        "follow[follower_id]": follow_request.requester_id
+    }
+    %>
+</div>

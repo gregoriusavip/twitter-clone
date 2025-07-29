@@ -18,11 +18,12 @@
     <%= javascript_importmap_tags %>
   </head>
   <body>
-    <div>
-      <%= link_to "Home", :root %>
-      <br>
-      <br>
-    </div>
+    <% if user_signed_in? %>
+      <div style="display: flex; justify-content: flex-end; column-gap: 2rem;">
+        <%= link_to "Home", :root %>
+        <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+      </div>
+    <% end %>
     <%= yield %>
   </body>
 </html>

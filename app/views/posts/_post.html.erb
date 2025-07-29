@@ -1,4 +1,4 @@
-<%= "Author: @#{post.author.name}" %>
+<%= link_to "@#{post.author.name}", post.author %>
 <br>
 <%= link_to post.body, post %>
 <br>
@@ -27,3 +27,4 @@
     } 
     %>
 <% end %>
+<br>
