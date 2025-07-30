@@ -13,3 +13,6 @@
       } 
   %>
 <% end %>
+<br>
+<h1><%=@user.name%>'s Posts</h1>
+<%= render partial: @posts, locals: { liked_posts: @users_likes, new_like: @like } %>
