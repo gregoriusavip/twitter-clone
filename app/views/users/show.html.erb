@@ -1,18 +1,4 @@
-<% if current_user.eql?(@user) %>
-  <button>Edit Profile</button>
-  <%= render @follow_requests %>
-<% elsif @following %>
-  <%= button_to :Unfollow, @following, { method: "delete" } %>
-<% elsif @requestee %>
-  <button disabled>Requested Follow</button>
-<% else %>
-  <%= button_to "Request Follow", FollowRequest.new, 
-    params: 
-      { 
-        "follow_request[requestee_id]" => @user 
-      } 
-  %>
-<% end %>
+<%= render partial: "follow_forms", locals: { user: @user, follow_requests: @follow_requests, following: @following, requestee: @requestee } %>
 <br>
 <h1><%=@user.name%>'s Posts</h1>
 <%= render partial: @posts, locals: { liked_posts: @users_likes, new_like: @like } %>

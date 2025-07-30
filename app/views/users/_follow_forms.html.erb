@@ -1,0 +1,15 @@
+<% if current_user.eql?(user) %>
+  <button>Edit Profile</button>
+  <%= render follow_requests %>
+<% elsif following %>
+  <%= button_to :Unfollow, following, { method: "delete" } %>
+<% elsif requestee %>
+  <button disabled>Requested Follow</button>
+<% else %>
+  <%= button_to "Request Follow", FollowRequest.new, 
+    params: 
+      { 
+        "follow_request[requestee_id]" => user 
+      } 
+  %>
+<% end %>
