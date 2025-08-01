@@ -1,4 +1,9 @@
-<%= render partial: "follow_forms", locals: { user: @user, follow_requests: @follow_requests, following: @following, requestee: @requestee } %>
+<% if @target_user.eql?(current_user) %>
+  <button>Edit Profile</button>
+  <%= render @follow_requests %>
+<% else %>
+  <%= render_follow_button(current_user, @target_user) %>
+<% end %>
 <br>
-<h1><%=@user.name%>'s Posts</h1>
+<h1><%= @target_user.name %>'s Posts</h1>
 <%= render partial: @posts, locals: { liked_posts: @users_likes, new_like: @like } %>

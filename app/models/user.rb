@@ -18,4 +18,18 @@ class User < ApplicationRecord
   has_many :likes
 
   scope :fetch_following, ->(user) { joins(:followers).where(follows: { follower_id: user }) }
+
+  def following?(target_user)
+    # Check if self is following the target user
+    # Return: True or False
+
+    target_user.followers.exists?(self.id)
+  end
+
+  def requested?(target_user)
+    # Check if self has requested a follow to the target user
+    # Return: True or False
+
+    target_user.requester.exists?(self.id)
+  end
 end
