@@ -17,7 +17,7 @@ class User < ApplicationRecord
   has_many :posts, foreign_key: "author_id"
   has_many :likes
 
-  scope :fetch_following, ->(user) { joins(:followers).where(follows: { follower_id: user }) }
+  scope :fetch_following, ->(user) { joins(:followed).where(follows: { follower_id: user }) }
 
   def following?(target_user)
     # Check if self is following the target user

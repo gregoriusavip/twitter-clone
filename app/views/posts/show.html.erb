@@ -1,3 +1,3 @@
-<%= render partial: @post_chains, locals: { liked_posts: @users_likes, new_like: @like } %>
-<%= render partial: "form", locals: { new_post: @new_post, parent_post: @post } %>
-<%= render partial: @comments, locals: { liked_posts: @users_likes, new_like: @like } %>
+<%= render partial: @post_chains %>
+<%= render partial: "form", locals: { parent_post: @post } %>
+<%= render partial: @comments %>
