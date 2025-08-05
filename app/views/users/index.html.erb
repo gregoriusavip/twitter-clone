@@ -1,0 +1,14 @@
+<% @users.each do |user| %>
+  <div style="display:flex; column-gap: 2rem;">
+    <%= link_to "@#{user.name}", user %>
+    <% if user.eql?(current_user) %>
+      <button>Edit Profile</button>
+    <% elsif @followed_map.include?(user.id) %>
+      <%= render partial: "follows/unfollow", locals: { follow: @followed_map[user.id] } %>
+    <% elsif @requested_map.include?(user.id) %>
+      <%= render partial: "follow_requests/cancel", locals: { follow_request: @requested_map[user.id] } %>
+    <% else %>
+      <%= render partial: "follow_requests/form", locals: { user_target: user } %>
+    <% end %>
+  </div>
+<% end %>

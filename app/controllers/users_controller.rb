@@ -2,6 +2,8 @@ class UsersController < ApplicationController
   before_action :set_user, only: %i[ show ]
   def index
     @users = User.all
+    @followed_map = Follow.where(follower: current_user).index_by(&:followed_id)
+    @requested_map = FollowRequest.where(requester: current_user).index_by(&:requestee_id)
   end
 
   def show
